@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Becoming Good Will Hunting</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons for clean, minimalist SVG icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&display=swap');
+
+        :root {
+            --bg-color: #ffffff;
+            --text-color: #000000;
+            --secondary-bg: #f5f5f5;
+            --border-color: #e5e5e5;
+        }
+
+        body {
+            font-family: 'JetBrains Mono', monospace;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            scroll-behavior: smooth;
+        }
+
+        /* Video Background Styling */
+        .video-header {
+            position: relative;
+            height: 450px;
+            width: 100%;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+        }
+
+        .video-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .video-container video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(100%) brightness(40%);
+        }
+
+        .video-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: 0;
+        }
+
+        .header-content {
+            z-index: 1;
+            padding: 0 20px;
+        }
+
+        /* Minimalist Scrollbar */
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-color);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #ccc;
+        }
+
+        .section-padding {
+            padding: 80px 20px;
+        }
+
+        .nav-link {
+            position: relative;
+            transition: opacity 0.2s;
+        }
+
+        .nav-link:hover {
+            opacity: 0.6;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -2px;
+            left: 0;
+            background-color: black;
+            transition: width 0.3s;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .card {
+            border: 1px solid var(--border-color);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 4px 4px 0px rgba(0,0,0,0.05);
+        }
+
+        input, textarea {
+            border: 1px solid var(--border-color);
+            background: transparent;
+            outline: none;
+            padding: 10px;
+            width: 100%;
+        }
+
+        input:focus, textarea:focus {
+            border-color: #000;
+        }
+
+        button {
+            border: 1px solid #000;
+            background: #000;
+            color: #fff;
+            padding: 10px 24px;
+            transition: all 0.2s;
+        }
+
+        button:hover {
+            background: #fff;
+            color: #000;
+        }
+
+        .social-icon {
+            transition: transform 0.2s;
+        }
+        .social-icon:hover {
+            transform: scale(1.1);
+        }
+
+        @media (max-width: 640px) {
+            .section-padding {
+                padding: 40px 15px;
+            }
+            .video-header {
+                height: 350px;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Video Header -->
+    <header class="video-header border-b border-black">
+        <div class="video-container">
+            <video autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1509228468518-180dd48219d1?q=80&w=1000&auto=format&fit=crop">
+                <!-- Using a generic cinematic chalkboard/math background as movie clips are often region-blocked -->
+                <source src="good.mp4" type="video/mp4">
+            </video>
+            <div class="video-overlay"></div>
+        </div>
+        
+        <div class="header-content">
+            <h1 class="text-3xl md:text-5xl font-bold tracking-tight uppercase mb-4 drop-shadow-lg">Becoming Good Will Hunting</h1>
+            <p class="text-sm text-gray-300 tracking-[0.2em] font-light">[ THE PURSUIT OF AUTODIDACTIC EXCELLENCE ]</p>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 bg-white/90 backdrop-blur-md z-50 border-b border-gray-100 py-4">
+        <div class="max-w-4xl mx-auto flex flex-wrap justify-center gap-6 md:gap-12 px-4 text-sm font-medium">
+            <a href="#home" class="nav-link">HOME</a>
+            <a href="#books" class="nav-link">BOOKS</a>
+            <a href="#resources" class="nav-link">RESOURCES</a>
+            <a href="#notes" class="nav-link">NOTES</a>
+            <a href="#contact" class="nav-link">CONTACT</a>
+        </div>
+    </nav>
+
+    <main class="max-w-4xl mx-auto">
+        
+        <!-- Home Section -->
+        <section id="home" class="section-padding text-center">
+            <h2 class="text-xl mb-8 font-bold">// WELCOME</h2>
+            <p class="leading-relaxed text-gray-700 max-w-2xl mx-auto">
+                Knowledge is a competitive advantage. This space is dedicated to the rigorous pursuit of self-directed learning—climbing the stacks of human knowledge without the permission of an institution. Bettering the mind, one chapter at a time.
+            </p>
+        </section>
+
+        <!-- Books Section -->
+        <section id="books" class="section-padding">
+            <h2 class="text-xl mb-12 font-bold text-center uppercase tracking-widest underline decoration-1 underline-offset-8">Curriculum</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="card p-6">
+                    <h3 class="font-bold">The Elements of Style</h3>
+                    <p class="text-xs text-gray-500 mb-2">Strunk & White</p>
+                    <p class="text-sm">The foundational guide to writing with clarity, brevity, and precision.</p>
+                </div>
+                <div class="card p-6">
+                    <h3 class="font-bold">The Republic</h3>
+                    <p class="text-xs text-gray-500 mb-2">Plato</p>
+                    <p class="text-sm">An essential investigation into justice, politics, and the soul.</p>
+                </div>
+                <div class="card p-6">
+                    <h3 class="font-bold">How to Solve It</h3>
+                    <p class="text-xs text-gray-500 mb-2">George Pólya</p>
+                    <p class="text-sm">A systematic method of mathematical and logical problem-solving.</p>
+                </div>
+                <div class="card p-6">
+                    <h3 class="font-bold">Meditations</h3>
+                    <p class="text-xs text-gray-500 mb-2">Marcus Aurelius</p>
+                    <p class="text-sm">Stoic philosophy on maintaining focus in a chaotic world.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Resources Section -->
+        <section id="resources" class="section-padding">
+            <h2 class="text-xl mb-8 font-bold uppercase tracking-widest text-center">Resources</h2>
+            <div class="bg-gray-50 p-8 border border-gray-100">
+                <ul class="space-y-4 text-sm">
+                    <li><a href="#" class="hover:underline">-> The Feynman Technique: How to Learn Anything</a></li>
+                    <li><a href="#" class="hover:underline">-> MIT OpenCourseWare: Logic & Computation</a></li>
+                    <li><a href="#" class="hover:underline">-> Project Gutenberg: The Great Conversation</a></li>
+                    <li><a href="#" class="hover:underline">-> ArXiv.org: Latest Research in Intelligence</a></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Notes Section -->
+        <section id="notes" class="section-padding">
+            <h2 class="text-xl mb-8 font-bold uppercase tracking-widest text-center">Field Notes</h2>
+            <div class="h-64 overflow-y-auto border border-gray-200 p-6 bg-white text-sm leading-7" id="notes-container">
+                <div class="mb-6 pb-4 border-b border-gray-50">
+                    <span class="text-xs text-gray-400">2026.01.12 //</span>
+                    <p>Mathematics is the language with which God has written the universe. Without it, one wanders in a dark labyrinth.</p>
+                </div>
+                <div class="mb-6 pb-4 border-b border-gray-50">
+                    <span class="text-xs text-gray-400">2026.01.08 //</span>
+                    <p>Note: Focus on first-principles thinking. Break down complex problems into their basic elements and reassemble them.</p>
+                </div>
+                <div class="mb-6 pb-4 border-b border-gray-50">
+                    <span class="text-xs text-gray-400">2026.01.03 //</span>
+                    <p>The "Good Will Hunting" trope isn't about being a genius; it's about the relentless appetite for truth regardless of status.</p>
+                </div>
+            </div>
+            <div class="mt-4 flex gap-2">
+                <input type="text" id="note-input" placeholder="Append a quick thought..." class="text-xs">
+                <button onclick="addNote()" class="text-xs whitespace-nowrap">APPEND</button>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section-padding">
+            <h2 class="text-xl mb-12 font-bold uppercase tracking-widest text-center">Transmission</h2>
+            <form id="contact-form" class="max-w-md mx-auto space-y-6">
+                <div>
+                    <label class="block text-xs uppercase mb-2">Identification</label>
+                    <input type="text" name="name" placeholder="Name" required>
+                </div>
+                <div>
+                    <label class="block text-xs uppercase mb-2">Comms Channel</label>
+                    <input type="email" name="email" placeholder="Email Address" required>
+                </div>
+                <div>
+                    <label class="block text-xs uppercase mb-2">Message Payload</label>
+                    <textarea name="message" rows="4" placeholder="Your inquiry..." required></textarea>
+                </div>
+                <button type="submit" class="w-full uppercase text-xs font-bold tracking-widest">Send Signal</button>
+                <div id="form-status" class="hidden text-xs text-center pt-4 uppercase tracking-tighter"></div>
+            </form>
+        </section>
+
+    </main>
+
+    <!-- Black Footer -->
+    <footer class="bg-black text-white py-16 px-6">
+        <div class="max-w-4xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+            <div class="text-center md:text-left">
+                <h4 class="text-lg font-bold mb-2 tracking-tighter">BECOMING GOOD WILL HUNTING</h4>
+                <p class="text-gray-500 text-xs">Self-learning is the only true education.</p>
+            </div>
+            
+            <div class="flex gap-6">
+                <!-- GitHub Icon -->
+                <a href="#" class="social-icon" aria-label="GitHub">
+                    <i data-lucide="github" class="w-5 h-5"></i>
+                </a>
+                <!-- Twitter/X Icon -->
+                <a href="#" class="social-icon" aria-label="Twitter">
+                    <i data-lucide="twitter" class="w-5 h-5"></i>
+                </a>
+                <!-- Mail Icon -->
+                <a href="#" class="social-icon" aria-label="Email">
+                    <i data-lucide="mail" class="w-5 h-5"></i>
+                </a>
+            </div>
+
+            <div class="text-center md:text-right">
+                <p class="text-xs text-gray-500 uppercase tracking-widest mb-2">Copyright © 2026</p>
+                <button onclick="window.scrollTo({top:0, behavior:'smooth'})" class="text-[10px] border-white text-white hover:bg-white hover:text-black py-1 px-3">
+                    [ TOP ]
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // Simple interactive note adding
+        function addNote() {
+            const input = document.getElementById('note-input');
+            const container = document.getElementById('notes-container');
+            const date = new Date().toISOString().split('T')[0].replace(/-/g, '.');
+
+            if (input.value.trim() !== "") {
+                const noteDiv = document.createElement('div');
+                noteDiv.className = "mb-6 pb-4 border-b border-gray-50";
+                noteDiv.innerHTML = `
+                    <span class="text-xs text-gray-400">${date} //</span>
+                    <p>${input.value}</p>
+                `;
+                container.prepend(noteDiv);
+                input.value = "";
+                container.scrollTop = 0;
+            }
+        }
+
+        // Form Submission Simulation
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const status = document.getElementById('form-status');
+            status.textContent = "TRANSMITTING...";
+            status.classList.remove('hidden');
+            
+            setTimeout(() => {
+                status.textContent = "SIGNAL RECEIVED. ACKNOWLEDGED.";
+                this.reset();
+                setTimeout(() => {
+                    status.classList.add('hidden');
+                }, 3000);
+            }, 1500);
+        });
+    </script>
+</body>
+</html>
